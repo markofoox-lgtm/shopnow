@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopNow - Tienda Online</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="logo">Shop<span>Now</span></div>
+
+    <div class="search-bar">
+      <span class="search-icon">&#128269;</span>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Buscar productos..."
+        oninput="filterProducts()"
+      />
+    </div>
+
+    <button class="cart-btn" onclick="toggleCart()">
+      &#128722; Carrito
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- ===== NAVEGACIÓN ===== -->
+  <nav>
+    <a class="active" onclick="filterByCategory('todos', this)">Todos</a>
+    <a onclick="filterByCategory('electronica', this)">Electrónica</a>
+    <a onclick="filterByCategory('ropa', this)">Ropa</a>
+    <a onclick="filterByCategory('hogar', this)">Hogar</a>
+    <a onclick="filterByCategory('deportes', this)">Deportes</a>
+    <a onclick="filterByCategory('belleza', this)">Belleza</a>
+  </nav>
+
+  <!-- ===== LAYOUT PRINCIPAL ===== -->
+  <div class="main-wrapper">
+
+    <!-- BARRA LATERAL -->
+    <aside>
+      <div class="sidebar-card">
+        <h3>Categorías</h3>
+        <span class="filter-tag active" onclick="filterByCategory('todos', null)">Todos</span>
+        <span class="filter-tag" onclick="filterByCategory('electronica', null)">Electrónica</span>
+        <span class="filter-tag" onclick="filterByCategory('ropa', null)">Ropa</span>
+        <span class="filter-tag" onclick="filterByCategory('hogar', null)">Hogar</span>
+        <span class="filter-tag" onclick="filterByCategory('deportes', null)">Deportes</span>
+        <span class="filter-tag" onclick="filterByCategory('belleza', null)">Belleza</span>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Precio máximo</h3>
+        <input
+          type="range"
+          class="price-range"
+          id="priceRange"
+          min="10"
+          max="500"
+          value="500"
+          oninput="filterByPrice(this.value)"
+        />
+        <div class="price-label">
+          <span>Q10</span>
+          <span id="priceLabel">Q500</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Valoración</h3>
+        <span class="filter-tag active">&#11088; Todas</span>
+        <span class="filter-tag">&#11088; 4+</span>
+        <span class="filter-tag">&#11088; 3+</span>
+      </div>
+
+      <div class="promo-banner">
+        <div class="badge">PROMO</div>
+        <strong>20% OFF</strong>
+        <p>En tu primera compra con código: <strong>NUEVO20</strong></p>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <section class="content-area">
+
+      <!-- BANNER HERO -->
+      <div class="hero-banner">
+        <div>
+          <h1>Las mejores ofertas<br /><span>están aquí</span></h1>
+          <p>Envío gratis en compras mayores a Q200</p>
+          <button class="hero-btn">Ver ofertas &#8594;</button>
+        </div>
+        <div class="hero-emoji">&#127873;</div>
+      </div>
+
+      <!-- SECCIÓN DE ARTÍCULOS -->
+      <div class="section-title">Productos destacados</div>
+      <div class="products-grid" id="productsGrid"></div>
+
+    </section>
+  </div>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <div class="logo">Shop<span>Now</span></div>
+        <p>Tu tienda de confianza con los mejores precios y productos seleccionados.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#">Inicio</a></li>
+          <li><a href="#">Productos</a></li>
+          <li><a href="#">Ofertas</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Garantía</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>&#128231; info@shopnow.gt</p>
+        <p>&#128222; +502 1234-5678</p>
+        <p>&#128205; Guatemala City, GT</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 <strong>ShopNow</strong> &mdash; Todos los derechos reservados &nbsp;|&nbsp; Hecho con &#10084; en Guatemala
+    </div>
+  </footer>
+
+  <!-- ===== CARRITO LATERAL ===== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>&#128722; Tu carrito</h2>
+        <button class="close-btn" onclick="toggleCart()">&#10005;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total" id="cartTotal">
+        <span>Total:</span>
+        <span id="totalAmount">Q0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">
+        Finalizar compra &#8594;
+      </button>
+    </div>
+  </div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
